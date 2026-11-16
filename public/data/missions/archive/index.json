@@ -2,6 +2,13 @@
   "schema": 1,
   "items": [
     {
+      "id": "weekly-2026-w47-outage",
+      "title": "Écran bleu sur Klaxo",
+      "week": "2026-W47",
+      "file": "2026-W47.json",
+      "headline": "Microsoft’s global outage may be worse than Amazon's or CrowdStrike's, expert says"
+    },
+    {
       "id": "weekly-2026-w46-app",
       "title": "L’appli a toujours raison",
       "week": "2026-W46",

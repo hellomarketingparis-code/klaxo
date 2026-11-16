@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-16T06:41:45.055Z",
+  "missions": [
+    {
+      "schema": 1,
+      "id": "weekly-2026-w47-outage",
+      "kind": "weekly",
+      "title": "Écran bleu sur Klaxo",
+      "summary": "Grande panne informatique : plus rien ne marche, sauf le papier. La mairie réclame ses formulaires.",
+      "giver": {
+        "name": "Jo la Dépêche",
+        "profile": "shopkeeper",
+        "at": {
+          "poi": "kiosk",
+          "dx": 2
+        }
+      },
+      "intro": [
+        {
+          "who": "giver",
+          "text": "Panne générale ! Les feux clignotent, les caisses boudent, et la mairie a ressorti les tampons."
+        },
+        {
+          "who": "player",
+          "text": "Je peux aider ?"
+        },
+        {
+          "who": "giver",
+          "text": "Il leur faut le formulaire B-12, en quatre exemplaires, à récupérer aux quatre coins de la ville. C’est ça ou attendre le technicien. Il arrive entre 8 h et jeudi."
+        }
+      ],
+      "steps": [
+        {
+          "type": "collect",
+          "objective": "Récupère les formulaires B-12",
+          "targets": [
+            {
+              "poi": "clothes",
+              "dy": 1
+            },
+            {
+              "poi": "banque",
+              "dy": 1
+            },
+            {
+              "poi": "hotel",
+              "dy": 1
+            },
+            {
+              "poi": "gare",
+              "dy": 1
+            }
+          ],
+          "item": {
+            "id": "formulaire",
+            "name": "Formulaire B-12"
+          },
+          "radius": 2,
+          "timeLimit": 180,
+          "checkpoint": true,
+          "onStart": [
+            {
+              "do": "world",
+              "set": "lights_blink",
+              "value": 1,
+              "seconds": 600
+            }
+          ],
+          "events": [
+            {
+              "at": 30,
+              "do": [
+                {
+                  "do": "say",
+                  "who": "Jo la Dépêche",
+                  "text": "Attention aux carrefours : les feux clignotent et tout le monde a la priorité. Surtout les autres."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "deliver",
+          "objective": "Dépose les formulaires à la mairie",
+          "target": {
+            "poi": "mairie"
+          },
+          "radius": 5,
+          "item": {
+            "id": "formulaire",
+            "name": "Les formulaires"
+          }
+        },
+        {
+          "type": "talk",
+          "objective": "Fais tamponner les formulaires",
+          "npc": {
+            "name": "Monsieur Tampon",
+            "profile": "employee",
+            "at": {
+              "poi": "mairie",
+              "dx": 2
+            }
+          },
+          "lines": [
+            {
+              "who": "npc",
+              "text": "Quatre exemplaires. Parfait. Je les saisis dans l’ordinateur."
+            },
+            {
+              "who": "player",
+              "text": "L’ordinateur est en panne."
+            },
+            {
+              "who": "npc",
+              "text": "Ah. Alors il me faudra le formulaire B-13."
+            }
+          ]
+        }
+      ],
+      "punchline": {
+        "title": "Retour à la normale",
+        "text": "La panne a été résolue en éteignant puis en rallumant la ville. Le formulaire B-13 sert à demander le formulaire B-12."
+      },
+      "outro": [
+        {
+          "who": "giver",
+          "text": "Tout remarche. Enfin, comme avant, quoi."
+        }
+      ],
+      "reward": {
+        "money": 900,
+        "xp": 180
+      },
+      "news": {
+        "headline": "Microsoft’s global outage may be worse than Amazon's or CrowdStrike's, expert says",
+        "source": "Ars Technica",
+        "url": "https://arstechnica.com/tech-policy/2026/11/microsoft-blames-failed-server-health-checks-not-hackers-for-global-outage/",
+        "date": "2026-11-13T15:26:53.000Z",
+        "category": "outage"
+      },
+      "publishedAt": "2026-11-16T00:00:00.000Z",
+      "expiresAt": "2026-11-24T00:00:00.000Z"
+    }
+  ]
+}

@@ -1,28 +1,28 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-09T06:21:33.358Z",
+  "generatedAt": "2026-11-16T06:41:45.055Z",
   "changes": [
     {
-      "id": "2026-w46-chatter",
-      "start": "2026-11-09T00:00:00.000Z",
-      "end": "2026-11-17T00:00:00.000Z",
-      "type": "chatter",
-      "label": "Une mise à jour d’appli sème la confusion.",
-      "lines": [
-        "Mon appli me dit de tourner à gauche.",
-        "Il y a un mur, à gauche.",
-        "J’ai accepté les conditions sans lire. Comme tout le monde.",
-        "Elle veut mon avis toutes les deux minutes.",
-        "Version 12.4 : « corrections mineures ». J’ai perdu ma rue."
-      ]
+      "id": "2026-w47-feux",
+      "start": "2026-11-16T00:00:00.000Z",
+      "end": "2026-11-24T00:00:00.000Z",
+      "type": "lights_mode",
+      "label": "Panne informatique : les feux de circulation clignotent.",
+      "mode": "blink"
     },
     {
-      "id": "2026-w46-billboard",
-      "start": "2026-11-09T00:00:00.000Z",
-      "end": "2026-11-17T00:00:00.000Z",
-      "type": "billboard",
-      "label": "Wazou s’affiche sur les toits.",
-      "text": "WAZOU 2.0"
+      "id": "2026-w47-chatter",
+      "start": "2026-11-16T00:00:00.000Z",
+      "end": "2026-11-24T00:00:00.000Z",
+      "type": "chatter",
+      "label": "La panne est sur toutes les lèvres.",
+      "lines": [
+        "Vous avez essayé d’éteindre et de rallumer ?",
+        "Ma carte ne passe plus. Mon charme non plus.",
+        "Je paie en liquide, comme en 1998.",
+        "Le réseau est tombé. Il va bien ?",
+        "J’ai dû parler à quelqu’un. En vrai."
+      ]
     }
   ]
 }

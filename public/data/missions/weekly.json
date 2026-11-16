@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-09T06:21:33.358Z",
+  "generatedAt": "2026-11-16T06:41:45.055Z",
   "missions": [
     {
       "schema": 1,
-      "id": "weekly-2026-w46-app",
+      "id": "weekly-2026-w47-outage",
       "kind": "weekly",
-      "title": "L’appli a toujours raison",
-      "summary": "L’application Wazou a reçu une mise à jour. Elle donne désormais des itinéraires très sûrs d’eux et très faux.",
+      "title": "Écran bleu sur Klaxo",
+      "summary": "Grande panne informatique : plus rien ne marche, sauf le papier. La mairie réclame ses formulaires.",
       "giver": {
         "name": "Jo la Dépêche",
         "profile": "shopkeeper",
@@ -19,100 +19,129 @@
       "intro": [
         {
           "who": "giver",
-          "text": "La nouvelle version de Wazou est sortie. Elle m’a fait livrer mes journaux en passant par la plage."
+          "text": "Panne générale ! Les feux clignotent, les caisses boudent, et la mairie a ressorti les tampons."
         },
         {
           "who": "player",
-          "text": "Elle est cassée ?"
+          "text": "Je peux aider ?"
         },
         {
           "who": "giver",
-          "text": "Elle est « augmentée ». Suis ses indications jusqu’au bout, qu’on voie où elle veut en venir."
+          "text": "Il leur faut le formulaire B-12, en quatre exemplaires, à récupérer aux quatre coins de la ville. C’est ça ou attendre le technicien. Il arrive entre 8 h et jeudi."
         }
       ],
       "steps": [
         {
-          "type": "get_vehicle",
-          "objective": "Trouve un véhicule",
-          "checkpoint": true
-        },
-        {
-          "type": "checkpoints",
-          "objective": "Suis les indications de Wazou",
-          "mode": "vehicle",
-          "radius": 4,
-          "timeLimit": 190,
+          "type": "collect",
+          "objective": "Récupère les formulaires B-12",
           "targets": [
             {
-              "poi": "x_ouest"
+              "poi": "clothes",
+              "dy": 1
             },
             {
-              "poi": "x_nord"
+              "poi": "banque",
+              "dy": 1
             },
             {
-              "poi": "x_est"
+              "poi": "hotel",
+              "dy": 1
             },
             {
-              "poi": "wazou"
+              "poi": "gare",
+              "dy": 1
+            }
+          ],
+          "item": {
+            "id": "formulaire",
+            "name": "Formulaire B-12"
+          },
+          "radius": 2,
+          "timeLimit": 180,
+          "checkpoint": true,
+          "onStart": [
+            {
+              "do": "world",
+              "set": "lights_blink",
+              "value": 1,
+              "seconds": 600
             }
           ],
           "events": [
             {
-              "at": 5,
+              "at": 30,
               "do": [
                 {
                   "do": "say",
-                  "who": "Wazou",
-                  "text": "Dans 200 mètres, tournez à gauche. Non. L’autre gauche."
+                  "who": "Jo la Dépêche",
+                  "text": "Attention aux carrefours : les feux clignotent et tout le monde a la priorité. Surtout les autres."
                 }
               ]
+            }
+          ]
+        },
+        {
+          "type": "deliver",
+          "objective": "Dépose les formulaires à la mairie",
+          "target": {
+            "poi": "mairie"
+          },
+          "radius": 5,
+          "item": {
+            "id": "formulaire",
+            "name": "Les formulaires"
+          }
+        },
+        {
+          "type": "talk",
+          "objective": "Fais tamponner les formulaires",
+          "npc": {
+            "name": "Monsieur Tampon",
+            "profile": "employee",
+            "at": {
+              "poi": "mairie",
+              "dx": 2
+            }
+          },
+          "lines": [
+            {
+              "who": "npc",
+              "text": "Quatre exemplaires. Parfait. Je les saisis dans l’ordinateur."
             },
             {
-              "at": 45,
-              "do": [
-                {
-                  "do": "say",
-                  "who": "Wazou",
-                  "text": "Vous êtes arrivé. Je plaisante. Faites demi-tour dès que possible."
-                }
-              ]
+              "who": "player",
+              "text": "L’ordinateur est en panne."
             },
             {
-              "at": 90,
-              "do": [
-                {
-                  "do": "say",
-                  "who": "Wazou",
-                  "text": "Itinéraire recalculé. Il est plus long, mais il passe devant nos partenaires."
-                }
-              ]
+              "who": "npc",
+              "text": "Ah. Alors il me faudra le formulaire B-13."
             }
           ]
         }
       ],
       "punchline": {
-        "title": "Vous êtes arrivé",
-        "text": "L’itinéraire menait au siège de Wazou, service des réclamations. Il est fermé. L’appli propose de s’y rendre."
+        "title": "Retour à la normale",
+        "text": "La panne a été résolue en éteignant puis en rallumant la ville. Le formulaire B-13 sert à demander le formulaire B-12."
       },
       "outro": [
         {
           "who": "giver",
-          "text": "Je garde mon plan papier. Il ne me juge pas, lui."
+          "text": "Tout remarche. Enfin, comme avant, quoi."
         }
       ],
       "reward": {
-        "money": 850,
-        "xp": 170
+        "money": 900,
+        "xp": 180
       },
       "news": {
-        "headline": "“Does Meta think we can’t read?” Meta abandons sketchy commercial terms update.",
+        "headline": "Microsoft’s global outage may be worse than Amazon's or CrowdStrike's, expert says",
         "source": "Ars Technica",
-        "url": "https://arstechnica.com/tech-policy/2026/11/does-meta-think-we-cant-read-meta-abandons-sketchy-commercial-terms-update/",
-        "date": "2026-11-06T17:43:02.000Z",
-        "category": "app"
+        "url": "https://arstechnica.com/tech-policy/2026/11/microsoft-blames-failed-server-health-checks-not-hackers-for-global-outage/",
+        "date": "2026-11-13T15:26:53.000Z",
+        "category": "outage"
       },
-      "publishedAt": "2026-11-09T00:00:00.000Z",
-      "expiresAt": "2026-11-17T00:00:00.000Z"
+      "publishedAt": "2026-11-16T00:00:00.000Z",
+      "expiresAt": "2026-11-24T00:00:00.000Z"
     }
   ]
 }
