@@ -1,28 +1,36 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-16T06:41:45.055Z",
+  "generatedAt": "2026-11-23T16:03:13.786Z",
   "changes": [
     {
-      "id": "2026-w47-feux",
-      "start": "2026-11-16T00:00:00.000Z",
-      "end": "2026-11-24T00:00:00.000Z",
-      "type": "lights_mode",
-      "label": "Panne informatique : les feux de circulation clignotent.",
-      "mode": "blink"
+      "id": "2026-w48-robots",
+      "start": "2026-11-23T00:00:00.000Z",
+      "end": "2026-12-01T00:00:00.000Z",
+      "type": "robots",
+      "label": "Des robots stagiaires de Robotix arpentent les trottoirs.",
+      "share": 0.2
     },
     {
-      "id": "2026-w47-chatter",
-      "start": "2026-11-16T00:00:00.000Z",
-      "end": "2026-11-24T00:00:00.000Z",
+      "id": "2026-w48-chatter",
+      "start": "2026-11-23T00:00:00.000Z",
+      "end": "2026-12-01T00:00:00.000Z",
       "type": "chatter",
-      "label": "La panne est sur toutes les lèvres.",
+      "label": "Les habitants trouvent que tout va trop vite.",
       "lines": [
-        "Vous avez essayé d’éteindre et de rallumer ?",
-        "Ma carte ne passe plus. Mon charme non plus.",
-        "Je paie en liquide, comme en 1998.",
-        "Le réseau est tombé. Il va bien ?",
-        "J’ai dû parler à quelqu’un. En vrai."
+        "Tout va trop vite.",
+        "Mon grille-pain a fait une mise à jour.",
+        "Un robot m’a tenu la porte. Avant que j’arrive.",
+        "Je veux bien le progrès, mais au pas.",
+        "Il m’a dit « bonne journée » en 0,2 seconde."
       ]
+    },
+    {
+      "id": "2026-w48-billboard",
+      "start": "2026-11-23T00:00:00.000Z",
+      "end": "2026-12-01T00:00:00.000Z",
+      "type": "billboard",
+      "label": "Les panneaux de la ville appellent au calme.",
+      "text": "RALENTISSEZ"
     }
   ]
 }

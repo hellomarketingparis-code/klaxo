@@ -2,6 +2,13 @@
   "schema": 1,
   "items": [
     {
+      "id": "weekly-2026-w48-ai",
+      "title": "Ralentissez, Robotix !",
+      "week": "2026-W48",
+      "file": "2026-W48.json",
+      "headline": "The seven Anthropic founders who are about to become multi-billionaires"
+    },
+    {
       "id": "weekly-2026-w47-outage",
       "title": "Écran bleu sur Klaxo",
       "week": "2026-W47",

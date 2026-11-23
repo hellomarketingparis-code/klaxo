@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-16T06:41:45.055Z",
+  "generatedAt": "2026-11-23T16:03:13.786Z",
   "missions": [
     {
       "schema": 1,
-      "id": "weekly-2026-w47-outage",
+      "id": "weekly-2026-w48-ai",
       "kind": "weekly",
-      "title": "Écran bleu sur Klaxo",
-      "summary": "Grande panne informatique : plus rien ne marche, sauf le papier. La mairie réclame ses formulaires.",
+      "title": "Ralentissez, Robotix !",
+      "summary": "L’usine Robotix a lâché ses robots stagiaires en ville. Ils sont polis, zélés, et beaucoup trop rapides.",
       "giver": {
         "name": "Jo la Dépêche",
         "profile": "shopkeeper",
@@ -19,22 +19,34 @@
       "intro": [
         {
           "who": "giver",
-          "text": "Panne générale ! Les feux clignotent, les caisses boudent, et la mairie a ressorti les tampons."
+          "text": "Tu as vu l’actu sur l’intelligence artificielle cette semaine ? Pile au même moment, Robotix lâche ses robots stagiaires en ville."
         },
         {
           "who": "player",
-          "text": "Je peux aider ?"
+          "text": "Ils font quoi, ces robots ?"
         },
         {
           "who": "giver",
-          "text": "Il leur faut le formulaire B-12, en quatre exemplaires, à récupérer aux quatre coins de la ville. C’est ça ou attendre le technicien. Il arrive entre 8 h et jeudi."
+          "text": "Tout. Trop vite. L’un d’eux a rangé mon kiosque par ordre alphabétique. J’ai mis trois heures à retrouver « Aujourd’hui »."
+        },
+        {
+          "who": "giver",
+          "text": "Débranche-les et rapporte les fusibles à l’usine. Gentiment : ils sont en période d’essai."
         }
       ],
       "steps": [
         {
           "type": "collect",
-          "objective": "Récupère les formulaires B-12",
+          "objective": "Débranche les robots stagiaires trop zélés",
           "targets": [
+            {
+              "poi": "mairie",
+              "dy": 1
+            },
+            {
+              "poi": "gare",
+              "dy": 1
+            },
             {
               "poi": "clothes",
               "dy": 1
@@ -44,37 +56,47 @@
               "dy": 1
             },
             {
-              "poi": "hotel",
-              "dy": 1
-            },
-            {
-              "poi": "gare",
+              "poi": "tour",
               "dy": 1
             }
           ],
           "item": {
-            "id": "formulaire",
-            "name": "Formulaire B-12"
+            "id": "fusible",
+            "name": "Fusible de robot"
           },
           "radius": 2,
-          "timeLimit": 180,
+          "timeLimit": 200,
           "checkpoint": true,
           "onStart": [
             {
               "do": "world",
-              "set": "lights_blink",
-              "value": 1,
+              "set": "robots",
+              "value": 0.5,
               "seconds": 600
+            },
+            {
+              "do": "sfx",
+              "name": "robot"
             }
           ],
           "events": [
             {
-              "at": 30,
+              "at": 20,
+              "do": [
+                {
+                  "do": "say",
+                  "who": "Robot stagiaire",
+                  "text": "Bonjour. J’ai optimisé votre trajet. Il passe par ici. Désolé."
+                }
+              ]
+            },
+            {
+              "at": 90,
               "do": [
                 {
                   "do": "say",
                   "who": "Jo la Dépêche",
-                  "text": "Attention aux carrefours : les feux clignotent et tout le monde a la priorité. Surtout les autres."
+                  "text": "Dépêche-toi : il y en a un qui vient de finir mes mots croisés. Au stylo."
                 }
               ]
             }
@@ -82,51 +104,51 @@
         },
         {
           "type": "deliver",
-          "objective": "Dépose les formulaires à la mairie",
+          "objective": "Rapporte les fusibles à l’usine Robotix",
           "target": {
-            "poi": "mairie"
+            "poi": "usine"
           },
           "radius": 5,
           "item": {
-            "id": "formulaire",
-            "name": "Les formulaires"
+            "id": "fusible",
+            "name": "Les fusibles"
           }
         },
         {
           "type": "talk",
-          "objective": "Fais tamponner les formulaires",
+          "objective": "Parle à l’ingénieure de Robotix",
           "npc": {
-            "name": "Monsieur Tampon",
-            "profile": "employee",
+            "name": "Ingénieure Vitesse",
+            "profile": "worker",
             "at": {
-              "poi": "mairie",
+              "poi": "usine",
               "dx": 2
             }
           },
           "lines": [
             {
               "who": "npc",
-              "text": "Quatre exemplaires. Parfait. Je les saisis dans l’ordinateur."
+              "text": "Nos robots vont trop vite ? Impossible. Nous avons fait un sondage."
             },
             {
               "who": "player",
-              "text": "L’ordinateur est en panne."
+              "text": "Et alors ?"
             },
             {
               "who": "npc",
-              "text": "Ah. Alors il me faudra le formulaire B-13."
+              "text": "Regardez vous-même les résultats."
             }
           ]
         }
       ],
       "punchline": {
-        "title": "Retour à la normale",
-        "text": "La panne a été résolue en éteignant puis en rallumant la ville. Le formulaire B-13 sert à demander le formulaire B-12."
+        "title": "Sondage interne",
+        "text": "Chez Robotix, 64 % des personnes interrogées trouvent que tout va trop vite. Les 36 % restants étaient des robots. Ils ont répondu avant la fin de la question."
       },
       "outro": [
         {
           "who": "giver",
-          "text": "Tout remarche. Enfin, comme avant, quoi."
+          "text": "Ils vont sortir un mode « Lent ». En option payante, évidemment."
         }
       ],
       "reward": {
@@ -134,14 +156,14 @@
         "xp": 180
       },
       "news": {
-        "headline": "Microsoft’s global outage may be worse than Amazon's or CrowdStrike's, expert says",
-        "source": "Ars Technica",
-        "url": "https://arstechnica.com/tech-policy/2026/11/microsoft-blames-failed-server-health-checks-not-hackers-for-global-outage/",
-        "date": "2026-11-13T15:26:53.000Z",
-        "category": "outage"
+        "headline": "The seven Anthropic founders who are about to become multi-billionaires",
+        "source": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cmd7159vlr85o?at_medium=RSS&at_campaign=rss",
+        "date": "2026-11-18T23:42:07.000Z",
+        "category": "ai"
       },
-      "publishedAt": "2026-11-16T00:00:00.000Z",
-      "expiresAt": "2026-11-24T00:00:00.000Z"
+      "publishedAt": "2026-11-23T00:00:00.000Z",
+      "expiresAt": "2026-12-01T00:00:00.000Z"
     }
   ]
 }
