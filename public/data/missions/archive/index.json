@@ -2,6 +2,13 @@
   "schema": 1,
   "items": [
     {
+      "id": "weekly-2026-w49-space",
+      "title": "Tombé du ciel",
+      "week": "2026-W49",
+      "file": "2026-W49.json",
+      "headline": "FCC says SpaceX can deploy 1 million satellites for data centers in space. Scientists are skeptical"
+    },
+    {
       "id": "weekly-2026-w48-ai",
       "title": "Ralentissez, Robotix !",
       "week": "2026-W48",
